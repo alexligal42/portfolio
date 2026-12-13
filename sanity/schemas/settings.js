@@ -1,0 +1,36 @@
+import { defineField, defineType } from 'sanity'
+
+// One document that holds everything site-wide: your name, intro, about text, contact.
+export default defineType({
+  name: 'settings',
+  title: 'Site settings',
+  type: 'document',
+  groups: [
+    { name: 'intro', title: 'Intro', default: true },
+    { name: 'about', title: 'About' },
+    { name: 'contact', title: 'Contact' },
+  ],
+  fields: [
+    defineField({ name: 'name', title: 'Your name', type: 'string', group: 'intro', validation: (r) => r.required() }),
+    defineField({ name: 'role', title: 'Role line', type: 'string', group: 'intro', description: 'Small line above the big statement, e.g. "Independent designer — Identity, Interface, Type"' }),
+    defineField({ name: 'statement', title: 'Big statement', type: 'string', group: 'intro', description: 'The huge line on the home page.' }),
+    defineField({ name: 'accentWord', title: 'Accent word', type: 'string', group: 'intro', description: 'One word from the statement to set in italic accent colour.' }),
+    defineField({ name: 'intro', title: 'Short intro', type: 'text', rows: 3, group: 'intro' }),
+    defineField({ name: 'disciplines', title: 'Disciplines (scrolling strip)', type: 'array', of: [{ type: 'string' }], group: 'intro' }),
+    defineField({ name: 'available', title: 'Open to new projects?', type: 'boolean', group: 'intro', initialValue: true }),
+    defineField({ name: 'location', title: 'Location', type: 'string', group: 'intro', initialValue: 'Kathmandu, NP' }),
+    defineField({ name: 'timezone', title: 'Time zone', type: 'string', group: 'intro', initialValue: 'Asia/Kathmandu', description: 'Used for the live clock.' }),
+    defineField({ name: 'portrait', title: 'Portrait', type: 'image', group: 'about', options: { hotspot: true }, fields: [{ name: 'alt', title: 'Alt text', type: 'string' }] }),
+    defineField({ name: 'about', title: 'About (short)', type: 'text', rows: 4, group: 'about' }),
+    defineField({ name: 'aboutLong', title: 'About (full page)', type: 'array', of: [{ type: 'block' }], group: 'about' }),
+    defineField({ name: 'services', title: 'Services', type: 'array', of: [{ type: 'string' }], group: 'about' }),
+    defineField({ name: 'clients', title: 'Clients', type: 'array', of: [{ type: 'string' }], group: 'about' }),
+    defineField({ name: 'recognition', title: 'Recognition', type: 'array', of: [{ type: 'string' }], group: 'about' }),
+    defineField({ name: 'email', title: 'Email', type: 'string', group: 'contact' }),
+    defineField({
+      name: 'socials', title: 'Social links', type: 'array', group: 'contact',
+      of: [{ type: 'object', fields: [{ name: 'label', type: 'string' }, { name: 'url', type: 'url' }], preview: { select: { title: 'label', subtitle: 'url' } } }],
+    }),
+  ],
+  preview: { prepare: () => ({ title: 'Site settings' }) },
+})

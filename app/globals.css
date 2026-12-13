@@ -1,0 +1,269 @@
+/* ==========================================================================
+   DESIGN TOKENS — change these to restyle the whole site
+   ========================================================================== */
+:root {
+  --bg: #F2F0EB;          /* page background */
+  --ink: #0E0E0E;         /* main text */
+  --muted: #5A5650;       /* secondary text */
+  --line: #CFCBC2;        /* thin dividers */
+  --soft: #E4E0D8;        /* placeholder boxes */
+  --accent: #FF4D00;      /* the one loud colour */
+
+  --font-sans: 'Inter Tight', system-ui, sans-serif;
+  --font-serif: 'Instrument Serif', Georgia, serif;
+
+  --pad: clamp(20px, 4vw, 56px);     /* page side padding */
+  --max: 1600px;                     /* max content width */
+  --ease: cubic-bezier(.2, .7, .2, 1);
+}
+
+/* ==========================================================================
+   BASE
+   ========================================================================== */
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--font-sans);
+  font-size: 16px;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+}
+a { color: inherit; text-decoration: none; }
+img { max-width: 100%; height: auto; display: block; }
+button { font: inherit; color: inherit; }
+::selection { background: var(--accent); color: #fff; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+
+.wrap { max-width: var(--max); margin: 0 auto; padding: 0 var(--pad); }
+.label { font-size: 13px; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); margin: 0; }
+.serif { font-family: var(--font-serif); font-style: italic; font-weight: 400; letter-spacing: -0.01em; }
+.accent { color: var(--accent); }
+.rule { border: 0; border-top: 1px solid var(--ink); margin: 0; }
+.link-line { border-bottom: 1px solid currentColor; padding-bottom: 3px; transition: color .2s; }
+.link-line:hover { color: var(--accent); }
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+.placeholder {
+  width: 100%; background: var(--soft); display: flex; align-items: center; justify-content: center;
+  color: var(--muted); font-size: 13px;
+}
+.picture { width: 100%; height: auto; }
+
+/* Page fade-in on every navigation */
+.page { animation: pageIn .7s var(--ease) both; }
+@keyframes pageIn { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
+
+/* ==========================================================================
+   HEADER
+   ========================================================================== */
+.header {
+  position: sticky; top: 0; z-index: 50; background: var(--bg);
+  border-bottom: 1px solid var(--ink);
+}
+.header-inner {
+  display: flex; align-items: center; justify-content: space-between; gap: 16px;
+  padding-top: 20px; padding-bottom: 20px; font-size: 14px;
+}
+.brand { font-weight: 600; letter-spacing: -0.01em; }
+.header-meta { display: flex; gap: 24px; color: var(--muted); }
+.dot { display: inline-block; width: 8px; height: 8px; border-radius: 50%; background: var(--accent); margin-right: 8px; animation: pulse 2s infinite; }
+@keyframes pulse { 50% { opacity: .35; } }
+.nav { display: flex; gap: 22px; }
+.nav a { position: relative; }
+.nav a[aria-current="page"]::after, .nav a:hover::after {
+  content: ''; position: absolute; left: 0; right: 0; bottom: -4px; height: 1px; background: currentColor;
+}
+.nav a.nav-play { color: var(--accent); }
+.menu-btn { display: none; background: none; border: 0; padding: 8px 0; cursor: pointer; font-size: 14px; }
+
+@media (max-width: 860px) {
+  .header-meta { display: none; }
+  .menu-btn { display: block; }
+  .nav { display: none; }
+  .nav.open {
+    display: flex; flex-direction: column; gap: 4px; position: absolute; left: 0; right: 0; top: 100%;
+    background: var(--bg); border-bottom: 1px solid var(--ink); padding: 16px var(--pad) 28px;
+  }
+  .nav.open a { font-size: 40px; font-weight: 500; letter-spacing: -0.03em; line-height: 1.15; }
+  .nav.open a::after { display: none; }
+}
+
+/* ==========================================================================
+   HOME — HERO
+   ========================================================================== */
+.hero { padding-top: clamp(64px, 11vw, 170px); padding-bottom: clamp(48px, 7vw, 110px); }
+.hero h1 {
+  margin: 28px 0 0; font-size: clamp(52px, 9.2vw, 170px); line-height: .94; font-weight: 500;
+  letter-spacing: -0.055em; max-width: 14ch;
+}
+.hero h1 .serif { letter-spacing: -0.02em; }
+.hero-foot {
+  display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 32px;
+  margin-top: clamp(40px, 6vw, 96px);
+}
+.hero-foot p { margin: 0; max-width: 440px; font-size: 18px; color: #3A3733; }
+
+/* Scrolling disciplines strip */
+.marquee { background: var(--ink); color: var(--bg); overflow: hidden; white-space: nowrap; padding: 22px 0; }
+.marquee-track { display: inline-flex; animation: marquee 32s linear infinite; }
+.marquee span { font-size: clamp(28px, 4.2vw, 64px); font-weight: 500; letter-spacing: -0.03em; padding-right: .6em; }
+.marquee span.star { color: var(--accent); }
+@keyframes marquee { to { transform: translateX(-50%); } }
+
+/* ==========================================================================
+   WORK INDEX (home + work page)
+   ========================================================================== */
+.section { padding-top: clamp(72px, 9vw, 150px); padding-bottom: clamp(72px, 9vw, 150px); }
+.section-head {
+  display: flex; justify-content: space-between; align-items: baseline; gap: 16px;
+  padding-bottom: 16px; border-bottom: 1px solid var(--ink); font-size: 14px; color: var(--muted);
+}
+.index { list-style: none; margin: 0; padding: 0; }
+.index li { border-bottom: 1px solid var(--line); }
+.index a {
+  display: grid; grid-template-columns: 64px minmax(0, 1fr) auto; gap: 16px; align-items: baseline;
+  padding: 30px 0; transition: padding-left .45s var(--ease), color .2s;
+}
+.index a:hover, .index a:focus-visible { padding-left: 28px; color: var(--accent); }
+.index .num { font-size: 14px; font-variant-numeric: tabular-nums; }
+.index .title { font-size: clamp(32px, 4.6vw, 72px); font-weight: 500; letter-spacing: -0.04em; line-height: 1; }
+.index .meta { font-size: 14px; color: var(--muted); text-align: right; }
+
+/* Image that follows the cursor over the index */
+.cursor-preview {
+  position: fixed; top: 0; left: 0; width: min(28vw, 380px); pointer-events: none; z-index: 40;
+  opacity: 0; transform: translate(-50%, -50%) scale(.9); transition: opacity .25s, transform .35s var(--ease);
+}
+.cursor-preview.show { opacity: 1; transform: translate(-50%, -50%) scale(1); }
+@media (hover: none) { .cursor-preview { display: none; } }
+
+/* Work page grid */
+.filters { display: flex; flex-wrap: wrap; gap: 8px; margin: 32px 0 48px; }
+.chip {
+  border: 1px solid var(--ink); background: none; border-radius: 999px; padding: 8px 16px; cursor: pointer;
+  font-size: 14px; min-height: 40px; transition: background .2s, color .2s;
+}
+.chip[aria-pressed="true"], .chip:hover { background: var(--ink); color: var(--bg); }
+.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 520px), 1fr)); gap: clamp(32px, 4vw, 64px) clamp(20px, 3vw, 40px); }
+.card .media { overflow: hidden; }
+.card .media > * { transition: transform .8s var(--ease); }
+.card:hover .media > * { transform: scale(1.03); }
+.card h3 { margin: 18px 0 4px; font-size: clamp(24px, 2.4vw, 34px); font-weight: 500; letter-spacing: -0.03em; }
+.card p { margin: 0; font-size: 14px; color: var(--muted); }
+
+/* ==========================================================================
+   PAGE HEADINGS (work, about, journal, contact, play)
+   ========================================================================== */
+.page-title { padding: clamp(64px, 9vw, 140px) 0 clamp(32px, 4vw, 56px); }
+.page-title h1 {
+  margin: 20px 0 0; font-size: clamp(60px, 12vw, 220px); line-height: .88; font-weight: 500; letter-spacing: -0.06em;
+}
+.page-title .count { font-size: .25em; vertical-align: top; letter-spacing: 0; color: var(--accent); margin-left: .2em; }
+
+/* ==========================================================================
+   PROJECT PAGE
+   ========================================================================== */
+.project-head { padding: clamp(56px, 8vw, 120px) 0 40px; }
+.project-head h1 { margin: 20px 0 0; font-size: clamp(48px, 9vw, 160px); line-height: .92; font-weight: 500; letter-spacing: -0.055em; }
+.facts { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 24px; padding: 28px 0; border-top: 1px solid var(--ink); border-bottom: 1px solid var(--line); font-size: 15px; }
+.facts dt { font-size: 13px; color: var(--muted); margin-bottom: 4px; }
+.facts dd { margin: 0; }
+.project-intro { font-size: clamp(22px, 2.4vw, 34px); line-height: 1.3; letter-spacing: -0.02em; max-width: 30ch; margin: clamp(48px, 6vw, 96px) 0; }
+.blocks { display: flex; flex-direction: column; gap: clamp(24px, 3vw, 48px); padding-bottom: clamp(72px, 9vw, 140px); }
+.pair { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 360px), 1fr)); gap: clamp(16px, 2vw, 32px); }
+.text-block { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr)); gap: 24px 48px; padding: clamp(32px, 5vw, 80px) 0; }
+.text-block h2 { margin: 0; font-size: 14px; font-weight: 400; color: var(--muted); text-transform: uppercase; letter-spacing: .08em; }
+.text-block p { margin: 0; font-size: clamp(18px, 1.6vw, 24px); line-height: 1.45; max-width: 46ch; grid-column: span 2; }
+@media (max-width: 700px) { .text-block p { grid-column: auto; } }
+figure { margin: 0; }
+figcaption { font-size: 13px; color: var(--muted); margin-top: 10px; }
+video { width: 100%; display: block; }
+.next-project { display: block; border-top: 1px solid var(--ink); padding: clamp(48px, 7vw, 110px) 0; }
+.next-project .big { display: block; margin-top: 12px; font-size: clamp(44px, 9vw, 160px); font-weight: 500; letter-spacing: -0.055em; line-height: .95; transition: color .2s; }
+.next-project:hover .big { color: var(--accent); }
+
+/* ==========================================================================
+   ABOUT
+   ========================================================================== */
+.about-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr)); gap: clamp(32px, 5vw, 96px); padding-bottom: clamp(72px, 9vw, 140px); }
+.prose { font-size: clamp(20px, 1.9vw, 28px); line-height: 1.4; letter-spacing: -0.015em; }
+.prose p { margin: 0 0 1em; }
+.prose h2 { font-size: 1.4em; font-weight: 500; letter-spacing: -0.03em; margin: 1.6em 0 .5em; line-height: 1.1; }
+.prose a { border-bottom: 1px solid var(--accent); }
+.lists { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 32px; margin-top: 56px; font-size: 15px; line-height: 1.8; }
+.lists ul { list-style: none; margin: 12px 0 0; padding: 0; }
+
+/* ==========================================================================
+   JOURNAL
+   ========================================================================== */
+.posts { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--ink); }
+.posts li { border-bottom: 1px solid var(--line); }
+.posts a { display: grid; grid-template-columns: 140px minmax(0, 1fr) auto; gap: 24px; align-items: baseline; padding: 32px 0; transition: color .2s; }
+.posts a:hover { color: var(--accent); }
+.posts h2 { margin: 0; font-size: clamp(26px, 3vw, 44px); font-weight: 500; letter-spacing: -0.035em; line-height: 1.05; }
+.posts p { margin: 8px 0 0; color: var(--muted); font-size: 15px; }
+.posts time, .posts .tags { font-size: 14px; color: var(--muted); }
+@media (max-width: 700px) { .posts a { grid-template-columns: 1fr; gap: 8px; } }
+.article { max-width: 760px; margin: 0 auto; padding-bottom: clamp(72px, 9vw, 140px); }
+.article h1 { font-size: clamp(40px, 6vw, 88px); line-height: .98; font-weight: 500; letter-spacing: -0.05em; margin: 20px 0 32px; }
+.article .prose { font-size: clamp(18px, 1.5vw, 21px); line-height: 1.65; letter-spacing: 0; }
+.article .prose figure { margin: 2em 0; }
+
+/* ==========================================================================
+   PLAY (game)
+   ========================================================================== */
+.game { border: 1px solid var(--ink); display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr)); margin-bottom: clamp(72px, 9vw, 140px); }
+.game-swatch { min-height: clamp(320px, 42vw, 560px); display: flex; flex-direction: column; justify-content: space-between; padding: 28px; transition: background .25s; position: relative; }
+.game-panel { padding: clamp(24px, 3vw, 44px); display: flex; flex-direction: column; gap: 28px; border-left: 1px solid var(--ink); justify-content: center; }
+@media (max-width: 880px) { .game-panel { border-left: 0; border-top: 1px solid var(--ink); } }
+.game-big { font-size: clamp(64px, 9vw, 150px); font-weight: 500; letter-spacing: -0.06em; line-height: .9; margin: 0; }
+.slider { display: grid; gap: 10px; }
+.slider label { display: flex; justify-content: space-between; font-size: 13px; color: var(--muted); text-transform: uppercase; letter-spacing: .08em; }
+.slider input[type=range] { -webkit-appearance: none; appearance: none; width: 100%; height: 28px; border-radius: 0; background: var(--track); cursor: pointer; border: 1px solid var(--ink); }
+.slider input[type=range]::-webkit-slider-thumb { -webkit-appearance: none; width: 14px; height: 36px; background: var(--bg); border: 2px solid var(--ink); }
+.slider input[type=range]::-moz-range-thumb { width: 12px; height: 34px; background: var(--bg); border: 2px solid var(--ink); border-radius: 0; }
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 10px; min-height: 56px; padding: 0 28px;
+  background: var(--ink); color: var(--bg); border: 0; cursor: pointer; font-size: 16px; font-weight: 500; transition: background .2s;
+}
+.btn:hover { background: var(--accent); }
+.btn.ghost { background: none; color: var(--ink); border: 1px solid var(--ink); }
+.btn.ghost:hover { background: var(--ink); color: var(--bg); }
+.compare { display: grid; grid-template-columns: 1fr 1fr; border: 1px solid var(--ink); }
+.compare div { aspect-ratio: 2 / 1; display: flex; align-items: flex-end; padding: 10px; font-size: 12px; }
+.rounds { display: flex; gap: 6px; }
+.rounds span { flex: 1; height: 4px; background: var(--line); }
+.rounds span.done { background: var(--ink); }
+.rounds span.now { background: var(--accent); }
+
+/* Home teaser for the game */
+.play-teaser { display: block; background: var(--accent); color: var(--ink); padding: clamp(48px, 7vw, 110px) var(--pad); }
+.play-teaser .inner { max-width: var(--max); margin: 0 auto; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 32px; }
+.play-teaser h2 { margin: 16px 0 0; font-size: clamp(48px, 8vw, 140px); line-height: .9; font-weight: 500; letter-spacing: -0.055em; }
+.play-teaser .label { color: var(--ink); }
+.play-teaser .go { font-size: 18px; border-bottom: 1px solid; padding-bottom: 4px; }
+.play-teaser:hover .go { letter-spacing: .02em; }
+
+/* ==========================================================================
+   CONTACT + FOOTER
+   ========================================================================== */
+.mail-big {
+  display: inline-block; font-size: clamp(36px, 8.4vw, 150px); font-weight: 500; letter-spacing: -0.055em; line-height: 1;
+  border-bottom: 3px solid var(--accent); padding-bottom: 8px; overflow-wrap: anywhere; transition: color .2s;
+}
+.mail-big:hover { color: var(--accent); }
+.footer { border-top: 1px solid var(--ink); padding-top: clamp(48px, 6vw, 96px); overflow: hidden; }
+.footer-row { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 24px; font-size: 14px; color: var(--muted); }
+.footer-row nav { display: flex; flex-wrap: wrap; gap: 22px; }
+.footer-row a:hover { color: var(--ink); }
+.wordmark {
+  font-size: clamp(64px, 16.5vw, 300px); font-weight: 600; letter-spacing: -0.07em; line-height: .78;
+  margin: clamp(40px, 6vw, 80px) 0 0; white-space: nowrap; transform: translateY(.1em);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+}
