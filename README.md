@@ -29,7 +29,7 @@ Until you connect the admin (step 2), the site shows the sample content from `li
 5. Restart the site (`Ctrl + C`, then `npm run dev`) and open **http://localhost:3000/studio**. Sign in.
 
 In the admin you can:
-- **Site settings** — your name, big statement, accent word, intro, about text, services, clients, email, socials, "open to projects" toggle.
+- **Site settings** — your name, big statement, accent word, intro, about text, services, clients, email, socials, and availability indicator (open to work, finishing a project, or on a project).
 - **Projects** — add a project, upload a cover, build the case study from full images, image pairs, text and video. **Drag** projects to change their order.
 - **Journal** — write posts with images.
 

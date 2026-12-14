@@ -5,10 +5,16 @@ export const metadata = { title: 'Contact' }
 
 export default async function ContactPage() {
   const s = await getSettings()
+  const availabilityLabel = s.availabilityStatus === 'finishing'
+    ? 'Finishing a project · available now'
+    : s.availabilityStatus === 'booked' || (!s.availabilityStatus && s.available === false)
+      ? 'Currently on a project'
+      : 'Currently open to new projects'
+
   return (
     <div className="wrap">
       <section className="page-title">
-        <p className="label">{s.available ? 'Currently taking on new projects' : 'Currently fully booked'}</p>
+        <p className="label">{availabilityLabel}</p>
         <h1>Let&rsquo;s <span className="serif accent">talk</span></h1>
       </section>
       <div className="about-grid">

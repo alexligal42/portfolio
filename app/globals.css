@@ -69,7 +69,12 @@ button { font: inherit; color: inherit; }
 }
 .brand { font-weight: 600; letter-spacing: -0.01em; }
 .header-meta { display: flex; gap: 24px; color: var(--muted); }
-.dot { display: inline-block; width: 8px; height: 8px; border-radius: 50%; background: var(--accent); margin-right: 8px; animation: pulse 2s infinite; }
+.availability { display: inline-flex; align-items: center; gap: 8px; color: var(--ink); white-space: nowrap; }
+.availability-short { display: none; }
+.dot { display: inline-block; width: 9px; height: 9px; border-radius: 50%; background: currentColor; animation: pulse 2s infinite; }
+.availability.open .dot { color: #21834A; }
+.availability.finishing .dot { color: #E47720; }
+.availability.booked .dot { color: #D5443D; }
 @keyframes pulse { 50% { opacity: .35; } }
 .nav { display: flex; gap: 22px; }
 .nav a { position: relative; }
@@ -80,7 +85,7 @@ button { font: inherit; color: inherit; }
 .menu-btn { display: none; background: none; border: 0; padding: 8px 0; cursor: pointer; font-size: 14px; }
 
 @media (max-width: 860px) {
-  .header-meta { display: none; }
+  .header-location { display: none; }
   .menu-btn { display: block; }
   .nav { display: none; }
   .nav.open {
@@ -266,4 +271,10 @@ video { width: 100%; display: block; }
 
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition: none !important; }
+}
+
+@media (max-width: 860px) {
+  .header-meta { gap: 0; }
+  .availability-label { display: none; }
+  .availability-short { display: inline; }
 }

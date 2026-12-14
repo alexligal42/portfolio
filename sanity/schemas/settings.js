@@ -17,7 +17,22 @@ export default defineType({
     defineField({ name: 'accentWord', title: 'Accent word', type: 'string', group: 'intro', description: 'One word from the statement to set in italic accent colour.' }),
     defineField({ name: 'intro', title: 'Short intro', type: 'text', rows: 3, group: 'intro' }),
     defineField({ name: 'disciplines', title: 'Disciplines (scrolling strip)', type: 'array', of: [{ type: 'string' }], group: 'intro' }),
-    defineField({ name: 'available', title: 'Open to new projects?', type: 'boolean', group: 'intro', initialValue: true }),
+    defineField({
+      name: 'availabilityStatus',
+      title: 'Availability',
+      type: 'string',
+      group: 'intro',
+      initialValue: 'open',
+      description: 'Controls the availability indicator in the site header.',
+      options: {
+        layout: 'radio',
+        list: [
+          { title: 'Open to work (green)', value: 'open' },
+          { title: 'Finishing a project · available now (orange)', value: 'finishing' },
+          { title: 'On a project (red)', value: 'booked' },
+        ],
+      },
+    }),
     defineField({ name: 'location', title: 'Location', type: 'string', group: 'intro', initialValue: 'Kathmandu, NP' }),
     defineField({ name: 'timezone', title: 'Time zone', type: 'string', group: 'intro', initialValue: 'Asia/Kathmandu', description: 'Used for the live clock.' }),
     defineField({ name: 'portrait', title: 'Portrait', type: 'image', group: 'about', options: { hotspot: true }, fields: [{ name: 'alt', title: 'Alt text', type: 'string' }] }),
