@@ -53,6 +53,9 @@ const common = [
 ]
 
 const nextConfig = {
+  turbopack: {
+    root: process.cwd(),
+  },
   poweredByHeader: false, // don't advertise which framework runs the site
   reactStrictMode: true,
   images: {

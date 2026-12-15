@@ -11,7 +11,7 @@ export default defineType({
     { name: 'contact', title: 'Contact' },
   ],
   fields: [
-    defineField({ name: 'name', title: 'Your name', type: 'string', group: 'intro', validation: (r) => r.required() }),
+    defineField({ name: 'name', title: 'Your name', type: 'string', group: 'intro', initialValue: 'Alex Ligal', validation: (r) => r.required() }),
     defineField({ name: 'role', title: 'Role line', type: 'string', group: 'intro', description: 'Small line above the big statement, e.g. "Independent designer — Identity, Interface, Type"' }),
     defineField({ name: 'statement', title: 'Big statement', type: 'string', group: 'intro', description: 'The huge line on the home page.' }),
     defineField({ name: 'accentWord', title: 'Accent word', type: 'string', group: 'intro', description: 'One word from the statement to set in italic accent colour.' }),
@@ -41,7 +41,7 @@ export default defineType({
     defineField({ name: 'services', title: 'Services', type: 'array', of: [{ type: 'string' }], group: 'about' }),
     defineField({ name: 'clients', title: 'Clients', type: 'array', of: [{ type: 'string' }], group: 'about' }),
     defineField({ name: 'recognition', title: 'Recognition', type: 'array', of: [{ type: 'string' }], group: 'about' }),
-    defineField({ name: 'email', title: 'Email', type: 'string', group: 'contact' }),
+    defineField({ name: 'email', title: 'Email', type: 'string', group: 'contact', initialValue: 'alexligal101@gmail.com' }),
     defineField({
       name: 'socials', title: 'Social links', type: 'array', group: 'contact',
       of: [{ type: 'object', fields: [{ name: 'label', type: 'string' }, { name: 'url', type: 'url' }], preview: { select: { title: 'label', subtitle: 'url' } } }],

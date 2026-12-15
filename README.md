@@ -41,11 +41,13 @@ Changes appear on the live site within about a minute.
 |---|---|
 | Colours, fonts, spacing (start here) | `app/globals.css` — the `:root` block at the top |
 | Fonts loaded from Google | `app/layout.js` |
+| Logo used in the header, intro, and footer | `public/logo.svg` |
 | Home page layout | `app/(site)/page.js` |
 | Project page layout | `app/(site)/work/[slug]/page.js` |
 | Header / menu | `components/Header.js` |
-| Footer + giant name | `components/Footer.js` |
-| The game | `components/ColorGame.js` (rounds and timing at the top) |
+| Footer + contact area | `components/Footer.js` |
+| Intro loading animation | `components/SiteLoader.js` and `app/globals.css` |
+| The games | `components/ColorGame.js` and `components/CreativeGames.js` |
 | What the admin lets you edit | `sanity/schemas/` |
 
 ## 4. Put it online (Vercel)

@@ -23,11 +23,15 @@ export default async function Home() {
   return (
     <>
       <section className="wrap hero">
-        <p className="label">{settings.role}</p>
+        <div className="hero-topline">
+          <p className="label">{settings.role}</p>
+          <span className="hero-index">Independent practice <span>—</span> {settings.location}</span>
+        </div>
+        <div className="hero-orbit" aria-hidden="true"><span>✳</span></div>
         <h1><Statement text={settings.statement} word={settings.accentWord} /></h1>
         <div className="hero-foot">
           <p>{settings.intro}</p>
-          <Link href="#work" className="link-line">Selected work ↓</Link>
+          <Link href="#work" className="hero-link"><span>Selected work</span><span aria-hidden="true">↓</span></Link>
         </div>
       </section>
 
@@ -45,9 +49,9 @@ export default async function Home() {
         <div className="inner">
           <div>
             <p className="label">A small break</p>
-            <h2>Test your eye<br />for colour.</h2>
+            <h2>Test your eye<br />for colour, shape<br />and type.</h2>
           </div>
-          <span className="go">Play the game →</span>
+          <span className="go">Play the games →</span>
         </div>
       </Link>
 

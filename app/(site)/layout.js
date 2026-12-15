@@ -1,6 +1,7 @@
 import '../globals.css'
 import Header from '@/components/Header'
 import Footer from '@/components/Footer'
+import SiteLoader from '@/components/SiteLoader'
 import { getSettings } from '@/lib/content'
 
 export async function generateMetadata() {
@@ -17,6 +18,7 @@ export default async function SiteLayout({ children }) {
   return (
     <>
       <a href="#main" className="sr-only">Skip to content</a>
+      <SiteLoader />
       <Header settings={settings} />
       <main id="main">{children}</main>
       <Footer settings={settings} />

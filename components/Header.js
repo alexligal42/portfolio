@@ -1,4 +1,5 @@
 'use client'
+import Image from 'next/image'
 import Link from 'next/link'
 import { usePathname } from 'next/navigation'
 import { useEffect, useState } from 'react'
@@ -28,7 +29,9 @@ export default function Header({ settings }) {
   return (
     <header className="header">
       <div className="wrap header-inner">
-        <Link href="/" className="brand" aria-label="Go to homepage">{settings.name || 'Alex Ligal'}</Link>
+        <Link href="/" className="brand" aria-label="Go to homepage">
+          <Image src="/logo.svg" alt={settings.name || 'Home'} width={140} height={40} preload />
+        </Link>
         <div className="header-meta">
           <span className="header-location">{settings.location} — <Clock timezone={settings.timezone} /></span>
           <span className={`availability ${availability.className}`} aria-label={availability.label}>
