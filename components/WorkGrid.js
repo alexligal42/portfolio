@@ -10,20 +10,36 @@ export default function WorkGrid({ projects, covers }) {
 
   return (
     <>
-      <div className="filters" role="group" aria-label="Filter by discipline">
-        {kinds.map((k) => (
-          <button key={k} className="chip" aria-pressed={k === kind} onClick={() => setKind(k)}>{k}</button>
-        ))}
-      </div>
-      <div className="grid">
-        {list.map((p) => (
-          <Link key={p.slug} href={`/work/${p.slug}`} className="card">
-            <div className="media">{covers[p.slug]}</div>
-            <h3>{p.title}</h3>
-            <p>{[p.discipline, p.year].filter(Boolean).join(' — ')}</p>
-          </Link>
-        ))}
-      </div>
+      {projects.length ? (
+        <>
+          <div className="filters" role="group" aria-label="Filter by discipline">
+            {kinds.map((k) => (
+              <button key={k} className="chip" aria-pressed={k === kind} onClick={() => setKind(k)}>{k}</button>
+            ))}
+          </div>
+          <div className="grid">
+            {list.map((p, i) => (
+              <Link key={p.slug} href={`/work/${p.slug}`} className="card">
+                <div className="media">
+                  <span className="card-index">PROJECT / {String(i + 1).padStart(2, '0')}</span>
+                  <span className="card-arrow" aria-hidden="true">↗</span>
+                  {covers[p.slug]}
+                </div>
+                <h3>{p.title}</h3>
+                <p>{[p.discipline, p.year].filter(Boolean).join(' — ')}</p>
+              </Link>
+            ))}
+          </div>
+        </>
+      ) : (
+        <div className="empty-work">
+          <div>
+            <p className="label">A fresh page</p>
+            <p className="empty-work-title">Projects will take shape here.</p>
+          </div>
+          <Link href="/admin" className="link-line">Open the dashboard <span aria-hidden="true">↗</span></Link>
+        </div>
+      )}
     </>
   )
 }

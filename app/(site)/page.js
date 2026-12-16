@@ -1,7 +1,8 @@
 import Link from 'next/link'
-import Marquee from '@/components/Marquee'
 import WorkIndex from '@/components/WorkIndex'
 import Picture from '@/components/Picture'
+import VinylPlayer from '@/components/VinylPlayer'
+import HomeReveal from '@/components/HomeReveal'
 import { getSettings, getProjects, getPosts, formatDate } from '@/lib/content'
 
 export const revalidate = 60
@@ -21,34 +22,45 @@ export default async function Home() {
   )
 
   return (
-    <>
+    <div className="home-page">
+      <HomeReveal />
       <section className="wrap hero">
         <div className="hero-topline">
           <p className="label">{settings.role}</p>
           <span className="hero-index">Independent practice <span>—</span> {settings.location}</span>
         </div>
-        <div className="hero-orbit" aria-hidden="true"><span>✳</span></div>
         <h1><Statement text={settings.statement} word={settings.accentWord} /></h1>
+        <VinylPlayer tracks={settings.tracks} />
         <div className="hero-foot">
           <p>{settings.intro}</p>
           <Link href="#work" className="hero-link"><span>Selected work</span><span aria-hidden="true">↓</span></Link>
         </div>
       </section>
 
-      <Marquee items={settings.disciplines} />
-
-      <section id="work" className="wrap section">
+      <section id="work" className="wrap section" data-home-reveal>
         <div className="section-head">
-          <span>Selected work</span>
+          <span className="section-heading">Selected work <span className="section-count">{String(featured.length).padStart(2, '0')}</span></span>
           <Link href="/work" className="link-line">All projects ({projects.length}) →</Link>
         </div>
         <WorkIndex projects={featured} covers={covers} />
       </section>
 
-      <Link href="/play" className="play-teaser">
+      <section className="wrap practice-note" data-home-reveal>
+        <div className="practice-note-aside">
+          <p className="label">A little about the practice</p>
+          <span className="practice-note-mark" aria-hidden="true">AL<br />↗</span>
+        </div>
+        <div className="practice-note-copy">
+          <h2>Good ideas<br /><span className="serif">deserve a clear shape.</span></h2>
+          <p>{settings.about || settings.intro}</p>
+          <Link href="/about" className="hero-link"><span>Get to know the practice</span><span aria-hidden="true">↗</span></Link>
+        </div>
+      </section>
+
+      <Link href="/play" className="play-teaser" data-home-reveal>
         <div className="inner">
           <div>
-            <p className="label">A small break</p>
+            <p className="label">The studio after hours</p>
             <h2>Test your eye<br />for colour, shape<br />and type.</h2>
           </div>
           <span className="go">Play the games →</span>
@@ -56,7 +68,7 @@ export default async function Home() {
       </Link>
 
       {posts.length > 0 && (
-        <section className="wrap section">
+        <section className="wrap section" data-home-reveal>
           <div className="section-head">
             <span>Journal</span>
             <Link href="/journal" className="link-line">All posts →</Link>
@@ -74,6 +86,6 @@ export default async function Home() {
           </ul>
         </section>
       )}
-    </>
+    </div>
   )
 }

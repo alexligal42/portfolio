@@ -30,9 +30,9 @@ const siteCSP = [
 // The admin panel needs a little more freedom to run (it's an app made by Sanity).
 const studioCSP = [
   "default-src 'self'",
-  "script-src 'self' 'unsafe-inline' 'unsafe-eval'",
+  "script-src 'self' 'unsafe-inline' 'unsafe-eval' https://core.sanity-cdn.com",
   "style-src 'self' 'unsafe-inline' https://fonts.googleapis.com",
-  "font-src 'self' data: https://fonts.gstatic.com",
+  "font-src 'self' data: https://fonts.gstatic.com https://design-system-static.sanity.io",
   "img-src 'self' data: blob: https:",
   "media-src 'self' blob: https://cdn.sanity.io",
   `connect-src 'self' ${sanity} https://*.sanity.studio`,
@@ -61,14 +61,20 @@ const nextConfig = {
   images: {
     remotePatterns: [{ protocol: 'https', hostname: 'cdn.sanity.io' }],
   },
+  async redirects() {
+    return [
+      { source: '/studio', destination: '/admin', permanent: true },
+      { source: '/studio/:path*', destination: '/admin/:path*', permanent: true },
+    ]
+  },
   async headers() {
     return [
-      { source: '/((?!studio).*)', headers: [...common, { key: 'Content-Security-Policy', value: siteCSP }] },
+      { source: '/((?!admin).*)', headers: [...common, { key: 'Content-Security-Policy', value: siteCSP }] },
       {
-        source: '/studio/:path*',
+        source: '/admin/:path*',
         headers: [...common, { key: 'Content-Security-Policy', value: studioCSP }, { key: 'X-Robots-Tag', value: 'noindex, nofollow' }],
       },
-      { source: '/studio', headers: [...common, { key: 'Content-Security-Policy', value: studioCSP }, { key: 'X-Robots-Tag', value: 'noindex, nofollow' }] },
+      { source: '/admin', headers: [...common, { key: 'Content-Security-Policy', value: studioCSP }, { key: 'X-Robots-Tag', value: 'noindex, nofollow' }] },
     ]
   },
 }

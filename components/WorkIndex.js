@@ -1,36 +1,36 @@
-'use client'
 import Link from 'next/link'
-import { useRef, useState } from 'react'
 
-// The numbered list of projects. On hover, the project's cover follows the cursor.
 // `covers` is a map of slug → ready-made <Picture> element, built on the server.
 export default function WorkIndex({ projects, covers }) {
-  const [active, setActive] = useState(null)
-  const previewRef = useRef(null)
-
-  const move = (e) => {
-    const el = previewRef.current
-    if (!el) return
-    el.style.left = `${e.clientX}px`
-    el.style.top = `${e.clientY}px`
-  }
-
   return (
     <>
-      <ol className="index" onMouseMove={move} onMouseLeave={() => setActive(null)}>
-        {projects.map((p, i) => (
-          <li key={p.slug}>
-            <Link href={`/work/${p.slug}`} onMouseEnter={() => setActive(p.slug)} onFocus={() => setActive(null)}>
-              <span className="num">{String(i + 1).padStart(2, '0')}</span>
-              <span className="title">{p.title}</span>
-              <span className="meta">{p.discipline}<br />{p.year}</span>
-            </Link>
-          </li>
-        ))}
-      </ol>
-      <div ref={previewRef} className={`cursor-preview ${active ? 'show' : ''}`} aria-hidden="true">
-        {active && covers[active]}
-      </div>
+      {projects.length ? (
+        <ol className="index">
+          {projects.map((p, i) => (
+            <li key={p.slug}>
+              <Link href={`/work/${p.slug}`} className="index-card">
+                <span className="index-media">
+                  <span className="index-num">{String(i + 1).padStart(2, '0')}</span>
+                  <span className="index-arrow" aria-hidden="true">↗</span>
+                  {covers[p.slug]}
+                </span>
+                <span className="index-info">
+                  <span className="title">{p.title}</span>
+                  <span className="meta">{p.discipline}<span aria-hidden="true"> / </span>{p.year}</span>
+                </span>
+              </Link>
+            </li>
+          ))}
+        </ol>
+      ) : (
+        <div className="empty-work">
+          <div>
+            <p className="label">The canvas is clear</p>
+            <p className="empty-work-title">The next story starts here.</p>
+          </div>
+          <Link href="/admin" className="link-line">Add a project <span aria-hidden="true">↗</span></Link>
+        </div>
+      )}
     </>
   )
 }

@@ -1,33 +1,40 @@
 import { getSettings } from '@/lib/content'
+import { getPublicSocialLinks } from '@/lib/socials'
 
 export const revalidate = 60
 export const metadata = { title: 'Contact' }
 
 export default async function ContactPage() {
   const s = await getSettings()
-  const availabilityLabel = s.availabilityStatus === 'finishing'
-    ? 'Finishing a project · available now'
+  const socialLinks = getPublicSocialLinks(s.socials || [])
+  const availability = s.availabilityStatus === 'finishing'
+    ? { label: 'Finishing a project · available now', className: 'finishing' }
     : s.availabilityStatus === 'booked' || (!s.availabilityStatus && s.available === false)
-      ? 'Currently on a project'
-      : 'Currently open to new projects'
+      ? { label: 'Currently on a project', className: 'booked' }
+      : { label: 'Currently open to new projects', className: 'open' }
 
   return (
     <div className="wrap">
-      <section className="page-title">
-        <p className="label">{availabilityLabel}</p>
-        <h1>Let&rsquo;s <span className="serif accent">talk</span></h1>
+      <section className="page-title page-title-contact">
+        <p className="label">05 / Contact</p>
+        <h1>Let&rsquo;s<br /><span className="serif accent">talk.</span></h1>
+        <p className="page-deck">A good project starts with a good conversation.</p>
       </section>
-      <div className="about-grid">
-        <p className="prose" style={{ margin: 0 }}>
-          Tell me about your project, timeline and budget. I usually reply within two working days.
-        </p>
-        <div style={{ display: 'grid', gap: 32, alignContent: 'start', fontSize: 18 }}>
-          <div><p className="label">Email</p><a className="link-line" href={`mailto:${s.email}`}>{s.email}</a></div>
-          <div><p className="label">Based in</p><p style={{ margin: 0 }}>{s.location}</p></div>
+      <div className="contact-layout">
+        <section className="contact-card">
+          <div className={`contact-status ${availability.className}`}>
+            <span className="dot" aria-hidden="true" />
+            <span>{availability.label}</span>
+          </div>
+          <p className="contact-prompt">Tell me what you&rsquo;re making, what&rsquo;s tricky, or where you want to take it.</p>
+          <a className="contact-email" href={`mailto:${s.email}`}>{s.email}<span aria-hidden="true">↗</span></a>
+        </section>
+        <div className="contact-details">
+          <div><p className="label">Based in</p><p>{s.location}</p></div>
           <div>
             <p className="label">Elsewhere</p>
-            <ul style={{ listStyle: 'none', margin: 0, padding: 0, lineHeight: 1.9 }}>
-              {(s.socials || []).map((x) => <li key={x.url}><a className="link-line" href={x.url} target="_blank" rel="noreferrer">{x.label} ↗</a></li>)}
+            <ul>
+              {socialLinks.map((x) => <li key={x.url}><a className="link-line" href={x.url} target="_blank" rel="noreferrer">{x.label} ↗</a></li>)}
             </ul>
           </div>
         </div>

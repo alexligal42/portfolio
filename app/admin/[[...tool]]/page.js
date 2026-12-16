@@ -1,4 +1,4 @@
-// The admin panel lives here: yoursite.com/studio
+// The admin dashboard lives here: yoursite.com/admin
 import { NextStudio } from 'next-sanity/studio'
 import config from '../../../sanity.config'
 import { isSanityConfigured } from '../../../sanity/env'

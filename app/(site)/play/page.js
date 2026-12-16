@@ -8,15 +8,15 @@ export default async function PlayPage() {
   const s = await getSettings()
   return (
     <div className="wrap">
-      <section className="page-title">
-        <p className="label">A small studio of games <span className="play-count">01 — 03</span></p>
-        <h1>Play <span className="serif accent">things.</span></h1>
+      <section className="page-title page-title-play">
+        <p className="label">04 / The playroom <span className="play-count">01 — 03</span></p>
+        <h1>Play<br /><span className="serif accent">with ideas.</span></h1>
         <p className="play-intro">Three little tests for your eye. No pressure, just good details.</p>
       </section>
-      <section className="play-section">
+      <section className="play-section" aria-labelledby="colour-recall-title">
         <div className="play-section-head">
           <span className="play-number">01</span>
-          <div><h2>Colour recall</h2><p>Look, remember, rebuild.</p></div>
+          <div><h2 id="colour-recall-title">Colour recall</h2><p>Look, remember, rebuild.</p></div>
           <span className="play-tag">COLOUR</span>
         </div>
         <ColorGame ownerName={s.name} />

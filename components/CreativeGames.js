@@ -8,7 +8,7 @@ const SHAPES = [
   { glyph: '■', name: 'square' },
   { glyph: '▲', name: 'triangle' },
   { glyph: '◆', name: 'diamond' },
-  { glyph: '✳', name: 'star' },
+  { glyph: '★', name: 'star' },
 ]
 const TYPE_SAMPLES = ['GOOD FORM', 'TYPE STUDY', 'MAKE SPACE', 'SLOW DOWN', 'SHAPE OF THINGS']
 const TRACKING = [0.02, 0.06, 0.11, 0.17, 0.24]
@@ -73,11 +73,7 @@ function ShapeSpotter() {
 
   return (
     <article className="mini-game shape-game">
-      <div className="mini-game-top">
-        <span className="mini-game-icon" aria-hidden="true">✳</span>
-        <span className="play-tag">FORM / FOCUS</span>
-      </div>
-      <h3>One of these<br /><span className="serif">isn&rsquo;t like the others.</span></h3>
+      <h3>One of these<br /><span className="game-highlight">isn&rsquo;t like the others.</span></h3>
       {!puzzle ? (
         <div className="mini-game-bottom">
           <p>Find the shape that breaks the pattern. It gets a little trickier as you go.</p>
@@ -153,11 +149,7 @@ function TypeMatch() {
 
   return (
     <article className="mini-game type-game">
-      <div className="mini-game-top">
-        <span className="mini-game-icon type-icon" aria-hidden="true">Aa</span>
-        <span className="play-tag">TYPE / RHYTHM</span>
-      </div>
-      <h3>Find the right<br /><span className="serif">amount of air.</span></h3>
+      <h3>Find the right<br /><span className="game-highlight">amount of air.</span></h3>
       {!started ? (
         <div className="mini-game-bottom">
           <p>Match the letter spacing of the specimen. Five rounds, one right answer each.</p>
@@ -206,16 +198,23 @@ function TypeMatch() {
 
 export default function CreativeGames() {
   return (
-    <section className="mini-games" aria-label="More studio games">
-      <div className="play-section-head">
-        <span className="play-number">02—03</span>
-        <div><h2>Two more little tests</h2><p>Spot the detail. Feel the rhythm.</p></div>
-        <span className="play-tag">FORM + TYPE</span>
-      </div>
-      <div className="mini-game-grid">
+    <>
+      <section className="play-section" aria-labelledby="shape-spotter-title">
+        <div className="play-section-head">
+          <span className="play-number">02</span>
+          <div><h2 id="shape-spotter-title">Shape spotter</h2><p>Look for the one detail out of place.</p></div>
+          <span className="play-tag">FORM / FOCUS</span>
+        </div>
         <ShapeSpotter />
+      </section>
+      <section className="play-section" aria-labelledby="type-match-title">
+        <div className="play-section-head">
+          <span className="play-number">03</span>
+          <div><h2 id="type-match-title">Type match</h2><p>Match the spacing. Trust your eye.</p></div>
+          <span className="play-tag">TYPE / RHYTHM</span>
+        </div>
         <TypeMatch />
-      </div>
-    </section>
+      </section>
+    </>
   )
 }

@@ -8,11 +8,12 @@ export default async function JournalPage() {
   const posts = await getPosts()
   return (
     <div className="wrap">
-      <section className="page-title">
-        <p className="label">Notes, process, things I&rsquo;m learning</p>
+      <section className="page-title page-title-journal">
+        <p className="label">03 / Notes from the process</p>
         <h1>Journal<span className="count">{String(posts.length).padStart(2, '0')}</span></h1>
+        <p className="page-deck">Ideas in progress, details worth keeping, and things I&rsquo;m learning.</p>
       </section>
-      <ul className="posts" style={{ marginBottom: 'clamp(72px, 9vw, 140px)' }}>
+      <ul className="posts">
         {posts.map((p) => (
           <li key={p.slug}>
             <Link href={`/journal/${p.slug}`}>
@@ -22,7 +23,11 @@ export default async function JournalPage() {
             </Link>
           </li>
         ))}
-        {posts.length === 0 && <li style={{ padding: '32px 0', color: 'var(--muted)' }}>No posts yet.</li>}
+        {posts.length === 0 && (
+          <li className="posts-empty">
+            <div><p className="label">Nothing pinned here yet</p><p className="empty-work-title">The next note is still taking shape.</p></div>
+          </li>
+        )}
       </ul>
     </div>
   )

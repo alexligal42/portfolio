@@ -12,11 +12,12 @@ export default async function WorkPage() {
   )
   return (
     <div className="wrap">
-      <section className="page-title">
-        <p className="label">Index of projects</p>
-        <h1>Work<span className="count">{String(projects.length).padStart(2, '0')}</span></h1>
+      <section className="page-title page-title-work">
+        <p className="label">02 / Selected work</p>
+        <h1>Projects<span className="count">{String(projects.length).padStart(2, '0')}</span></h1>
+        <p className="page-deck">Identity, interfaces, and the ideas between.</p>
       </section>
-      <div style={{ paddingBottom: 'clamp(72px, 9vw, 140px)' }}>
+      <div className="work-page-content">
         <WorkGrid projects={projects} covers={covers} />
       </div>
     </div>

@@ -1,6 +1,6 @@
 'use client'
 
-// The admin panel (Sanity Studio). It lives at /studio on your site.
+// The admin panel (Sanity Studio). It lives at /admin on your site.
 import { defineConfig } from 'sanity'
 import { structureTool } from 'sanity/structure'
 import { visionTool } from '@sanity/vision'
@@ -13,7 +13,7 @@ import post from './sanity/schemas/post'
 export default defineConfig({
   name: 'portfolio',
   title: 'Portfolio admin',
-  basePath: '/studio',
+  basePath: '/admin',
   projectId: projectId || 'missing',
   dataset,
   schema: {

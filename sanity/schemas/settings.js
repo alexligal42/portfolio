@@ -7,6 +7,7 @@ export default defineType({
   type: 'document',
   groups: [
     { name: 'intro', title: 'Intro', default: true },
+    { name: 'music', title: 'Listening room' },
     { name: 'about', title: 'About' },
     { name: 'contact', title: 'Contact' },
   ],
@@ -17,6 +18,28 @@ export default defineType({
     defineField({ name: 'accentWord', title: 'Accent word', type: 'string', group: 'intro', description: 'One word from the statement to set in italic accent colour.' }),
     defineField({ name: 'intro', title: 'Short intro', type: 'text', rows: 3, group: 'intro' }),
     defineField({ name: 'disciplines', title: 'Disciplines (scrolling strip)', type: 'array', of: [{ type: 'string' }], group: 'intro' }),
+    defineField({
+      name: 'tracks',
+      title: 'Vinyl player tracks',
+      type: 'array',
+      group: 'music',
+      description: 'Add direct MP3, OGG, or WAV audio URLs. Playback starts only when a visitor presses play.',
+      of: [{
+        type: 'object',
+        fields: [
+          defineField({ name: 'title', title: 'Track title', type: 'string', validation: (rule) => rule.required() }),
+          defineField({ name: 'artist', title: 'Artist', type: 'string' }),
+          defineField({
+            name: 'audioUrl',
+            title: 'Direct audio URL',
+            type: 'url',
+            description: 'A direct link to an audio file or stream, not a Spotify/YouTube page.',
+            validation: (rule) => rule.required().uri({ scheme: ['http', 'https'] }),
+          }),
+        ],
+        preview: { select: { title: 'title', subtitle: 'artist' } },
+      }],
+    }),
     defineField({
       name: 'availabilityStatus',
       title: 'Availability',

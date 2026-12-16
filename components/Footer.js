@@ -1,27 +1,52 @@
 import Image from 'next/image'
 import Link from 'next/link'
+import { getPublicSocialLinks } from '@/lib/socials'
 import Clock from './Clock'
 
 export default function Footer({ settings }) {
   const year = new Date().getFullYear()
+  const socialLinks = getPublicSocialLinks(settings.socials || [])
+
   return (
     <footer className="footer">
       <div className="wrap">
-        <p className="label">Have something in mind?</p>
-        <p style={{ margin: '20px 0 0' }}>
-          <a className="mail-big" href={`mailto:${settings.email}`}>{settings.email}</a>
-        </p>
-        <Link href="/" className="footer-logo" aria-label="Go to homepage">
-          <Image src="/logo.svg" alt="" width={140} height={40} />
-        </Link>
-        <div className="footer-row" style={{ marginTop: 'clamp(56px, 7vw, 120px)' }}>
-          <span>© {year} {settings.name} · {settings.location} <Clock timezone={settings.timezone} /></span>
-          <nav aria-label="Social">
-            {(settings.socials || []).map((s) => (
-              <a key={s.url} href={s.url} target="_blank" rel="noreferrer">{s.label}</a>
-            ))}
-            <Link href="/studio">Alex Ligal</Link>
+        <div className="footer-main">
+          <div className="footer-heading">
+            <p className="label">A good place to start</p>
+            <h2>Have a project<br /><span className="serif">in mind?</span></h2>
+          </div>
+          <div className="footer-contact">
+            <p className="label">Tell me a little about it</p>
+            <a className="footer-email" href={`mailto:${settings.email}`}>
+              Send an email<span aria-hidden="true">↗</span>
+            </a>
+          </div>
+        </div>
+        <div className="footer-base">
+          <Link href="/" className="footer-logo" aria-label="Go to homepage">
+            <Image src="/logo.svg" alt="" width={140} height={40} />
+          </Link>
+          <nav className="footer-nav" aria-label="Footer navigation">
+            <Link href="/work">Work</Link>
+            <Link href="/about">About</Link>
+            <Link href="/journal">Journal</Link>
+            <Link href="/play">Play</Link>
+            <Link href="/contact">Contact</Link>
           </nav>
+          <div className="footer-meta">
+            <nav className="footer-links" aria-label="Social links">
+              {socialLinks.map((s) => (
+                <a key={s.url} href={s.url} target="_blank" rel="noreferrer">{s.label}</a>
+              ))}
+            </nav>
+            <div className="footer-credit">
+              <span>© {year} {settings.name} · <span className="timezone-location">{settings.location}</span></span>
+              <span className="footer-time">
+                <span className="footer-time-label">Local time</span>
+                <Clock timezone={settings.timezone} />
+              </span>
+            </div>
+          </div>
         </div>
       </div>
     </footer>

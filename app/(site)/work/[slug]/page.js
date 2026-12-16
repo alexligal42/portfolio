@@ -61,9 +61,9 @@ export default async function ProjectPage({ params }) {
   const facts = [['Client', project.client], ['Role', project.role], ['Discipline', project.discipline], ['Year', project.year]].filter(([, v]) => v)
 
   return (
-    <article className="wrap">
+    <article className="wrap project-page">
       <header className="project-head">
-        <p className="label"><Link href="/work">Work</Link> / {String(i + 1).padStart(2, '0')}</p>
+        <p className="label"><Link href="/work">Work</Link> / Project {String(i + 1).padStart(2, '0')}</p>
         <h1>{project.title}</h1>
       </header>
       <dl className="facts">
@@ -71,7 +71,7 @@ export default async function ProjectPage({ params }) {
       </dl>
       {project.intro && <p className="project-intro">{project.intro}</p>}
       <div className="blocks">
-        <Picture image={project.cover} label="Cover image" ratio="16 / 9" priority />
+        <div className="project-cover"><Picture image={project.cover} label="Cover image" ratio="16 / 9" priority /></div>
         {(project.gallery || []).map((b) => <Block key={b._key} block={b} />)}
       </div>
       {next && next.slug !== slug && (

@@ -34,13 +34,17 @@ export default async function PostPage({ params }) {
   return (
     <article className="wrap">
       <div className="article">
-        <p className="label" style={{ paddingTop: 'clamp(56px, 8vw, 120px)' }}>
-          <Link href="/journal">Journal</Link> / {formatDate(post.publishedAt)}
-        </p>
-        <h1>{post.title}</h1>
-        {post.cover && <div style={{ marginBottom: 40 }}><Picture image={post.cover} sizes="760px" priority /></div>}
+        <header className="article-head">
+          <p className="label"><Link href="/journal">Journal</Link> / Field note</p>
+          <h1>{post.title}</h1>
+          <div className="article-meta">
+            <time dateTime={post.publishedAt}>{formatDate(post.publishedAt)}</time>
+            {(post.tags || []).map((tag) => <span key={tag}>{tag}</span>)}
+          </div>
+        </header>
+        {post.cover && <div className="article-cover"><Picture image={post.cover} sizes="(max-width: 900px) 100vw, 760px" priority /></div>}
         <div className="prose"><PortableText value={post.body || []} components={components} /></div>
-        <p style={{ marginTop: 64 }}><Link href="/journal" className="link-line">← All posts</Link></p>
+        <p className="article-back"><Link href="/journal" className="link-line">← All notes</Link></p>
       </div>
     </article>
   )

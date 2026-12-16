@@ -2,7 +2,7 @@
 
 A minimal, type-led portfolio with case-study pages, a journal (blog), a colour game, and an admin panel for uploading your work.
 
-**Pages:** Home · Work · Project pages · About · Journal + posts · Play (game) · Contact · 404 · Admin at `/studio`
+**Pages:** Home · Work · Project pages · About · Journal + posts · Play (game) · Contact · 404 · Admin at `/admin`
 
 ---
 
@@ -25,8 +25,8 @@ Until you connect the admin (step 2), the site shows the sample content from `li
 1. Make a free account at **sanity.io**, then go to **sanity.io/manage** and click **Create project**. Choose the **production** dataset.
 2. Copy your **Project ID**.
 3. In this folder, copy `.env.local.example`, name the copy `.env.local`, and paste the ID after `NEXT_PUBLIC_SANITY_PROJECT_ID=`.
-4. On sanity.io/manage → your project → **API → CORS origins**, add `http://localhost:3000` with **Allow credentials** ticked. (Later, add your real domain the same way.)
-5. Restart the site (`Ctrl + C`, then `npm run dev`) and open **http://localhost:3000/studio**. Sign in.
+4. On sanity.io/manage → your project → **API → CORS origins**, add `http://localhost:3000` with **Allow credentials** ticked. Before deployment, also add `https://www.alexligal.com.np` with **Allow credentials** ticked.
+5. Restart the site (`Ctrl + C`, then `npm run dev`) and open **http://localhost:3000/admin**. Sign in.
 
 In the admin you can:
 - **Site settings** — your name, big statement, accent word, intro, about text, services, clients, email, socials, and availability indicator (open to work, finishing a project, or on a project).
@@ -50,26 +50,31 @@ Changes appear on the live site within about a minute.
 | The games | `components/ColorGame.js` and `components/CreativeGames.js` |
 | What the admin lets you edit | `sanity/schemas/` |
 
-## 4. Put it online (Vercel)
+## 4. Deploy to Cloudflare Workers
 
-1. Put this folder on GitHub (see step 5).
-2. Go to **vercel.com**, sign in with GitHub, click **Add New › Project**, and pick the repository.
-3. Under **Environment Variables**, add `NEXT_PUBLIC_SANITY_PROJECT_ID` and `NEXT_PUBLIC_SANITY_DATASET` (same values as `.env.local`).
-4. Click **Deploy**. Then add your Vercel address (and your own domain later) to Sanity's **CORS origins**.
+This project uses [vinext](https://developers.cloudflare.com/workers/framework-guides/web-apps/nextjs/) to run on Cloudflare Workers. vinext is in beta. The original Next.js commands still work; use `npm run dev:vinext` to test the Cloudflare version locally.
+
+1. In Cloudflare, go to **Workers & Pages → Create application → GitHub** and connect `alexligal42/portfolio`. Set the production branch to `main` and the root directory to the repository root.
+2. Use these Workers Builds settings:
+
+   | Setting | Value |
+   |---|---|
+   | Build command | `npm run build:vinext` |
+   | Deploy command | `npm run deploy:cloudflare` |
+
+   If Cloudflare asks for a Worker name, use `alexligal-portfolio` to match `cloudflare.config.ts`.
+3. This setup uses Workers Cache for page revalidation and a KV namespace for the data cache; it does not use R2. The KV namespace is already created for the Cloudflare account used during setup. If you deploy to another account, create a namespace with `npm exec -- cf kv namespaces create --title alexligal-portfolio-cache` and replace the namespace ID in `cloudflare.config.ts` with the ID returned by Cloudflare.
+
+4. Add `NEXT_PUBLIC_SANITY_PROJECT_ID` and `NEXT_PUBLIC_SANITY_DATASET` to **Workers Builds → Settings → Build variables and secrets**, and also to the site Worker’s **Settings → Variables and Secrets**. Use the same values as `.env.local`; these public Sanity settings are not secrets. `.env.local` is ignored by Git and is not uploaded to Cloudflare.
+5. Deploy the `main` branch and test the Worker on its `workers.dev` address. Leave branch preview deployments disabled until separate preview Workers and cache resources are configured.
+6. This Worker is configured for `www.alexligal.com.np`; Cloudflare will create its DNS record and certificate on deployment. The existing apex (`alexligal.com.np`) A record is left untouched.
+7. In Sanity’s **API → CORS origins**, add `https://alexligal-portfolio.alexligal101.workers.dev` with **Allow credentials** so Studio login works on the deployed preview. Also add `https://www.alexligal.com.np` for the custom domain. Keep `http://localhost:3000` for local Studio use.
+
+To preview the production Worker locally, run `npm run build:vinext`, then `npm run start:vinext`.
 
 ## 5. Version control (Git + GitHub)
 
-This folder is already a Git repository with a first commit. To put it on GitHub:
-
-1. Create a new **private** repository on github.com (don't add a README).
-2. In the VS Code terminal:
-
-```bash
-git remote add origin https://github.com/YOUR-USERNAME/YOUR-REPO.git
-git push -u origin main
-```
-
-After that, save your work with **Source Control** in VS Code's sidebar: write a message, click **Commit**, then **Sync**.
+This project is connected to `https://github.com/alexligal42/portfolio.git` on the `main` branch. The Worker is deployed from this workspace; connect it to the repository under **Workers & Pages → alexligal-portfolio → Settings → Builds** to enable automatic deployments from pushes to `main`.
 
 ---
 
@@ -85,7 +90,7 @@ What's already in place:
 
 What you should do:
 
-1. **Turn on two-factor login** for your Sanity, GitHub and Vercel accounts. This is the single most important step.
+1. **Turn on two-factor login** for your Sanity, GitHub and Cloudflare accounts. This is the single most important step.
 2. Only invite people you trust to your Sanity project, with the lowest role they need.
 3. Keep the GitHub repository **private**, and never paste tokens or passwords into code.
 4. Merge Dependabot's pull requests when they appear, and run `npm audit` now and then.

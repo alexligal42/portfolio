@@ -10,13 +10,18 @@ export default async function AboutPage() {
   const lists = [['Services', s.services], ['Selected clients', s.clients], ['Recognition', s.recognition]].filter(([, v]) => v?.length)
   return (
     <div className="wrap">
-      <section className="page-title">
-        <p className="label">About</p>
-        <h1>Hello<span className="serif accent">.</span></h1>
+      <section className="page-title page-title-about">
+        <p className="label">01 / About the practice</p>
+        <h1>Meet<br /><span className="serif accent">{s.name}.</span></h1>
+        <p className="page-deck">{s.role} <span aria-hidden="true">·</span> {s.location}</p>
       </section>
       <div className="about-grid">
-        <Picture image={s.portrait} label="Your portrait" ratio="4 / 5" sizes="(max-width: 900px) 100vw, 50vw" />
-        <div>
+        <div className="about-portrait">
+          <Picture image={s.portrait} label="Your portrait" ratio="4 / 5" sizes="(max-width: 900px) 100vw, 50vw" />
+          <span className="portrait-stamp">{s.location}</span>
+        </div>
+        <div className="about-copy">
+          <p className="label">A note on how I see it</p>
           <div className="prose">
             {s.aboutLong?.length ? <PortableText value={s.aboutLong} /> : <p>{s.about}</p>}
           </div>
