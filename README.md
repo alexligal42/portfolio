@@ -2,7 +2,7 @@
 
 A minimal, type-led portfolio with case-study pages, a journal (blog), a colour game, and an admin panel for uploading your work.
 
-**Pages:** Home · Work · Project pages · About · Journal + posts · Play (game) · Contact · 404 · Admin at `/admin`
+**Pages:** Home · Work · Project pages · About · Journal + posts · Games · Contact · 404 · Admin at `/admin`
 
 ---
 

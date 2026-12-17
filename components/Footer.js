@@ -30,7 +30,7 @@ export default function Footer({ settings }) {
             <Link href="/work">Work</Link>
             <Link href="/about">About</Link>
             <Link href="/journal">Journal</Link>
-            <Link href="/play">Play</Link>
+            <Link href="/play">Games</Link>
             <Link href="/contact">Contact</Link>
           </nav>
           <div className="footer-meta">

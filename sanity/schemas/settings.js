@@ -7,6 +7,7 @@ export default defineType({
   type: 'document',
   groups: [
     { name: 'intro', title: 'Intro', default: true },
+    { name: 'availability', title: 'Availability' },
     { name: 'music', title: 'Listening room' },
     { name: 'about', title: 'About' },
     { name: 'contact', title: 'Contact' },
@@ -44,15 +45,15 @@ export default defineType({
       name: 'availabilityStatus',
       title: 'Availability',
       type: 'string',
-      group: 'intro',
+      group: 'availability',
       initialValue: 'open',
-      description: 'Controls the availability indicator in the site header.',
+      description: 'Choose the status shown in the site header and on the contact page.',
       options: {
         layout: 'radio',
         list: [
-          { title: 'Open to work (green)', value: 'open' },
-          { title: 'Finishing a project · available now (orange)', value: 'finishing' },
-          { title: 'On a project (red)', value: 'booked' },
+          { title: 'Open for good ideas · open to work (green)', value: 'open' },
+          { title: 'On the final stretch · finishing a project (orange)', value: 'finishing' },
+          { title: 'In deep work · on a project (red)', value: 'booked' },
         ],
       },
     }),

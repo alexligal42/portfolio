@@ -9,14 +9,14 @@ const links = [
   { href: '/work', label: 'Work' },
   { href: '/about', label: 'About' },
   { href: '/journal', label: 'Journal' },
-  { href: '/play', label: 'Play', className: 'nav-play' },
+  { href: '/play', label: 'Games', className: 'nav-play' },
   { href: '/contact', label: 'Contact' },
 ]
 
 const availabilityOptions = {
-  open: { label: 'Open to work', shortLabel: 'Open to work', className: 'open' },
-  finishing: { label: 'Finishing a project · available now', shortLabel: 'Available now', className: 'finishing' },
-  booked: { label: 'On a project', shortLabel: 'On a project', className: 'booked' },
+  open: { label: 'Open for good ideas', shortLabel: 'Open to work', className: 'open' },
+  finishing: { label: 'On the final stretch · available for new work', shortLabel: 'Finishing up', className: 'finishing' },
+  booked: { label: 'In deep work · on a project', shortLabel: 'On a project', className: 'booked' },
 }
 
 export default function Header({ settings }) {

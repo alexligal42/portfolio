@@ -2,7 +2,7 @@ import ColorGame from '@/components/ColorGame'
 import CreativeGames from '@/components/CreativeGames'
 import { getSettings } from '@/lib/content'
 
-export const metadata = { title: 'Play', description: 'Three small games about colour, shape and type.' }
+export const metadata = { title: 'Games', description: 'Three small games about colour, shape and type.' }
 
 export default async function PlayPage() {
   const s = await getSettings()

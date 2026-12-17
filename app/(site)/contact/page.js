@@ -8,10 +8,10 @@ export default async function ContactPage() {
   const s = await getSettings()
   const socialLinks = getPublicSocialLinks(s.socials || [])
   const availability = s.availabilityStatus === 'finishing'
-    ? { label: 'Finishing a project · available now', className: 'finishing' }
+    ? { label: 'On the final stretch · available for new work', className: 'finishing' }
     : s.availabilityStatus === 'booked' || (!s.availabilityStatus && s.available === false)
-      ? { label: 'Currently on a project', className: 'booked' }
-      : { label: 'Currently open to new projects', className: 'open' }
+      ? { label: 'In deep work · on a project', className: 'booked' }
+      : { label: 'Open for good ideas', className: 'open' }
 
   return (
     <div className="wrap">
