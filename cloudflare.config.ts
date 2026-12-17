@@ -14,7 +14,7 @@ export default defineConfig({
       notFoundHandling: "none",
       runWorkerFirst: ["/*", "!/_next/static/*", "!/*/_next/static/*"],
     },
-    domains: ["www.alexligal.com.np"],
+    domains: ["alexligal.com.np", "www.alexligal.com.np"],
     env: {
       ...workersCache.env,
       VINEXT_KV_CACHE: bindings.kv({ id: "749dd04aae144a15a0d6a186b91d4110" }),

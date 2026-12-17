@@ -66,9 +66,9 @@ This project uses [vinext](https://developers.cloudflare.com/workers/framework-g
 3. This setup uses Workers Cache for page revalidation and a KV namespace for the data cache; it does not use R2. The KV namespace is already created for the Cloudflare account used during setup. If you deploy to another account, create a namespace with `npm exec -- cf kv namespaces create --title alexligal-portfolio-cache` and replace the namespace ID in `cloudflare.config.ts` with the ID returned by Cloudflare.
 
 4. Add `NEXT_PUBLIC_SANITY_PROJECT_ID` and `NEXT_PUBLIC_SANITY_DATASET` to **Workers Builds → Settings → Build variables and secrets**, and also to the site Worker’s **Settings → Variables and Secrets**. Use the same values as `.env.local`; these public Sanity settings are not secrets. `.env.local` is ignored by Git and is not uploaded to Cloudflare.
-5. Deploy the `main` branch and test the Worker on its `workers.dev` address. Leave branch preview deployments disabled until separate preview Workers and cache resources are configured.
-6. This Worker is configured for `www.alexligal.com.np`; Cloudflare will create its DNS record and certificate on deployment. The existing apex (`alexligal.com.np`) A record is left untouched.
-7. In Sanity’s **API → CORS origins**, add `https://alexligal-portfolio.alexligal101.workers.dev` with **Allow credentials** so Studio login works on the deployed preview. Also add `https://www.alexligal.com.np` for the custom domain. Keep `http://localhost:3000` for local Studio use.
+5. Deploy the `main` branch and test both custom domains. Leave branch preview deployments disabled until separate preview Workers and cache resources are configured.
+6. This Worker is configured for both `alexligal.com.np` and `www.alexligal.com.np`; Cloudflare will bind both domains and provision their certificates on deployment.
+7. In Sanity’s **API → CORS origins**, add `https://alexligal.com.np` and `https://www.alexligal.com.np` with **Allow credentials** so Studio login works on both domains. Keep `http://localhost:3000` for local Studio use.
 
 To preview the production Worker locally, run `npm run build:vinext`, then `npm run start:vinext`.
 
